@@ -42,9 +42,13 @@
     <string name="lorem_ipsum">Tryk på næste for at starte checkliste.</string>
     <string name="lorem_ipsum2">Du har nu gennemgået alle punkter. God tur!</string>
 
-    <!-- Strings til format og single mode -->
     <string name="checklist_display_format">%1$s\n\n%2$s</string>
     <string name="intro_start_single_mode">(Tryk næste for at starte punkter)</string>
     <string name="mode_full_list">Vis: Hele listen</string>
     <string name="mode_single_step">Vis: Punkt for punkt</string>
+
+    <!-- Settings strings -->
+    <string name="settings_title">Indstillinger</string>
+    <string name="button_position_top">Vis knap i toppen</string>
+    <string name="button_position_bottom">Vis knap i bunden</string>
 </resources>

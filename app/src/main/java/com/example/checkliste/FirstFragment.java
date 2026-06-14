@@ -1,9 +1,12 @@
 package com.example.checkliste;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -62,6 +65,7 @@ public class FirstFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        applySettings();
         updateStepDisplay();
 
         // Knap til at skifte visningstilstand
@@ -77,13 +81,29 @@ public class FirstFragment extends Fragment {
             updateStepDisplay();
         });
 
-        binding.buttonFirst.setOnClickListener(v -> {
+        View.OnClickListener nextClickListener = v -> {
             if (isSingleStepMode) {
                 handleNextSingleStep();
             } else {
                 handleNextFullStep();
             }
-        });
+        };
+
+        binding.buttonFirstTop.setOnClickListener(nextClickListener);
+        binding.buttonFirstBottom.setOnClickListener(nextClickListener);
+    }
+
+    private void applySettings() {
+        SharedPreferences prefs = requireActivity().getSharedPreferences(SettingsFragment.PREFS_NAME, Context.MODE_PRIVATE);
+        String position = prefs.getString(SettingsFragment.KEY_BUTTON_POSITION, SettingsFragment.POSITION_TOP);
+
+        if (position.equals(SettingsFragment.POSITION_TOP)) {
+            binding.buttonFirstTop.setVisibility(View.VISIBLE);
+            binding.buttonFirstBottom.setVisibility(View.GONE);
+        } else {
+            binding.buttonFirstTop.setVisibility(View.GONE);
+            binding.buttonFirstBottom.setVisibility(View.VISIBLE);
+        }
     }
 
     private void handleNextFullStep() {
@@ -136,13 +156,13 @@ public class FirstFragment extends Fragment {
         // Brug format-streng for at undgå Lint fejl i release builds
         binding.textviewFirst.setText(getString(R.string.checklist_display_format, title, body));
         
-        // Opdater knaptekst
-        if (currentStep == checklistSteps.length - 1 && 
-            (!isSingleStepMode || currentSubItemIndex == getString(checklistSubItems[currentStep]).split("\n").length - 1)) {
-            binding.buttonFirst.setText(R.string.second_fragment_label);
-        } else {
-            binding.buttonFirst.setText(R.string.next);
-        }
+        // Opdater knaptekst på begge knapper (kun den synlige ses)
+        int buttonTextRes = (currentStep == checklistSteps.length - 1 && 
+            (!isSingleStepMode || currentSubItemIndex == getString(checklistSubItems[currentStep]).split("\n").length - 1)) 
+            ? R.string.second_fragment_label : R.string.next;
+            
+        binding.buttonFirstTop.setText(buttonTextRes);
+        binding.buttonFirstBottom.setText(buttonTextRes);
     }
 
     @Override
