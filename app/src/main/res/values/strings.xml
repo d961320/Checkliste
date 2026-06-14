@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Checkliste</string>
+    <string name="action_settings">Indstillinger</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">Checkliste</string>
+    <string name="second_fragment_label">Færdig</string>
+    <string name="next">Næste</string>
+    <string name="previous">Forrige</string>
+
+    <!-- Hovedpunkter -->
+    <string name="step_cockpit_check">Cockpit Check</string>
+    <string name="step_starting_engine">Starting Engine</string>
+    <string name="step_taxi">Taxi</string>
+    <string name="step_engine_check">Engine Check</string>
+    <string name="step_before_take_off">Before Take-Off</string>
+    <string name="step_line_up">Line-Up</string>
+    <string name="step_take_off">Take-Off</string>
+    <string name="step_climb">Climb (500ft)</string>
+    <string name="step_cruise">Cruise</string>
+    <string name="step_descend">Descend</string>
+    <string name="step_after_landing">After Landing</string>
+    <string name="step_engine_shut_down">Engine Shut-Down</string>
+
+    <!-- Underpunkter -->
+    <string name="items_cockpit_check">• Hood - LOCKED\n• Fuel Valve - OPEN\n• Controles - FREE and CORRECT\n• Airbrake - Extend and Retract\n• Parking Brake - ON\n• Altimeter - SET\n• Master Switch - ON\n• Fuel Quanty - CHECK</string>
+    <string name="items_starting_engine">• All Switches - OFF (except master switch)\n• Anti Collision Light - ON\n• Choke - PULL (cold engine)</string>
+    <string name="items_taxi">• Brakes - CHECK\n• Compas - CHECK</string>
+    <string name="items_engine_check">• Parking Brake - ON\n• Oil Temperature - CHECK (min. 50)\n• Elevator - Pull back</string>
+    <string name="items_before_take_off">• Trim - SET (neutral)\n• Carburettor Heat - OFF (cold)</string>
+    <string name="items_line_up">• Compas Heading - Compare to RW direction\n• Transponder - ALT (mode C)</string>
+    <string name="items_take_off">• Parking brake - RELEASE\n• Throttle Full Open - CHECK (min. 2600 RPM)</string>
+    <string name="items_climb">• Trim Adjust - CLIMB SPEEDS 95 kmt/h\n• Throttle - 2500 RPM\n• Engine instruments - CHECK</string>
+    <string name="items_cruise">• Throttle - CRUISE POWER SET\n• Crowl Flaps - SET</string>
+    <string name="items_descend">• Cowl Flaps - CLOSE\n• Carburettor Heat - ON (&lt;1800 RPM)\n• Approach Speed - 95 Km/t</string>
+    <string name="items_after_landing">• Carburettor Heat - OFF (cold)\n• Cowl Flaps - OPEN\n• Transponder - STB (stand by)</string>
+    <string name="items_engine_shut_down">• Parking Brake - ON\n• All Switches - OFF (expect AC and master)\n• Ignition - OFF\n• Anti Collision Light - OFF\n• Master Switch - OFF</string>
+
+    <string name="intro_text">Tryk på næste for at starte checkliste.</string>
+    <string name="finish_message">Du har nu gennemgået alle punkter. God tur!</string>
+
+    <!-- Midlertidige strings for at undgå build fejl -->
+    <string name="lorem_ipsum">Tryk på næste for at starte checkliste.</string>
+    <string name="lorem_ipsum2">Du har nu gennemgået alle punkter. God tur!</string>
+
+    <!-- Strings til format og single mode -->
+    <string name="checklist_display_format">%1$s\n\n%2$s</string>
+    <string name="intro_start_single_mode">(Tryk næste for at starte punkter)</string>
+    <string name="mode_full_list">Vis: Hele listen</string>
+    <string name="mode_single_step">Vis: Punkt for punkt</string>
+</resources>
