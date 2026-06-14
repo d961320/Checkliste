@@ -50,6 +50,7 @@
         android:id="@+id/button_first_bottom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="48dp"
         android:text="@string/next"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
